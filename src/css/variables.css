@@ -1,0 +1,333 @@
+/* ============================================
+   ADHD Task Helper - Design Tokens
+   Aesthetic: "Cozy Adventure Companion"
+   ============================================ */
+
+:root {
+  /* ----------------------------------------
+     COLOR PALETTE
+     Warm, inviting colors that feel safe
+     and engaging without overwhelming
+     ---------------------------------------- */
+
+  /* Primary - Soft Sky Blue (calming foundation) */
+  --color-primary-50: #EDF6FA;
+  --color-primary-100: #D4EAF3;
+  --color-primary-200: #A9D5E7;
+  --color-primary-300: #7EC0DB;
+  --color-primary-400: #5BABCF;
+  --color-primary-500: #5B8FB9;
+  --color-primary-600: #4A7396;
+  --color-primary-700: #3A5773;
+  --color-primary-800: #293B50;
+  --color-primary-900: #191F2D;
+
+  /* Secondary - Warm Teal (friendly, adventure) */
+  --color-secondary-50: #E8F8F5;
+  --color-secondary-100: #D0F0E8;
+  --color-secondary-200: #A3E1D1;
+  --color-secondary-300: #76D2BA;
+  --color-secondary-400: #4EC3A3;
+  --color-secondary-500: #3AAFA9;
+  --color-secondary-600: #2F8F8A;
+  --color-secondary-700: #246F6B;
+  --color-secondary-800: #194F4C;
+  --color-secondary-900: #0F302D;
+
+  /* Accent Warm - Sunshine Yellow/Orange (celebration, energy) */
+  --color-accent-50: #FFF8E7;
+  --color-accent-100: #FFEFC2;
+  --color-accent-200: #FFE08A;
+  --color-accent-300: #FFD152;
+  --color-accent-400: #FFC21A;
+  --color-accent-500: #FFB300;
+  --color-accent-600: #E09D00;
+  --color-accent-700: #B37D00;
+  --color-accent-800: #805900;
+  --color-accent-900: #4D3600;
+
+  /* Success - Soft Green (completion, growth) */
+  --color-success-50: #E8F5E9;
+  --color-success-100: #C8E6C9;
+  --color-success-200: #A5D6A7;
+  --color-success-300: #81C784;
+  --color-success-400: #66BB6A;
+  --color-success-500: #4CAF50;
+  --color-success-600: #43A047;
+  --color-success-700: #388E3C;
+  --color-success-800: #2E7D32;
+  --color-success-900: #1B5E20;
+
+  /* Coral - Soft Pink/Coral (warmth, nurturing) */
+  --color-coral-50: #FFF0ED;
+  --color-coral-100: #FFE0DB;
+  --color-coral-200: #FFC1B7;
+  --color-coral-300: #FFA293;
+  --color-coral-400: #FF836F;
+  --color-coral-500: #FF6B4A;
+  --color-coral-600: #E85A3C;
+  --color-coral-700: #C44A30;
+  --color-coral-800: #9F3A24;
+  --color-coral-900: #7A2A18;
+
+  /* Lavender - Soft Purple (magic, mystery) */
+  --color-lavender-50: #F5F0FF;
+  --color-lavender-100: #E8DEFF;
+  --color-lavender-200: #D1BDFF;
+  --color-lavender-300: #BA9CFF;
+  --color-lavender-400: #A37BFF;
+  --color-lavender-500: #8B5CF6;
+  --color-lavender-600: #7C3AED;
+  --color-lavender-700: #6D28D9;
+  --color-lavender-800: #5B21B6;
+  --color-lavender-900: #4C1D95;
+
+  /* Neutrals */
+  --color-gray-50: #FAFAFA;
+  --color-gray-100: #F5F5F5;
+  --color-gray-200: #EEEEEE;
+  --color-gray-300: #E0E0E0;
+  --color-gray-400: #BDBDBD;
+  --color-gray-500: #9E9E9E;
+  --color-gray-600: #757575;
+  --color-gray-700: #616161;
+  --color-gray-800: #424242;
+  --color-gray-900: #212121;
+
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+
+  /* Semantic Colors */
+  --color-bg-primary: var(--color-primary-50);
+  --color-bg-secondary: var(--color-white);
+  --color-text-primary: var(--color-gray-900);
+  --color-text-secondary: var(--color-gray-600);
+  --color-text-muted: var(--color-gray-500);
+  --color-border: var(--color-gray-200);
+
+  /* ----------------------------------------
+     GRADIENTS
+     Soft, organic gradients for backgrounds
+     ---------------------------------------- */
+
+  --gradient-sky: linear-gradient(145deg,
+    #E8F4F8 0%,
+    #D4E8ED 40%,
+    #C7DFE8 100%
+  );
+
+  --gradient-sunset: linear-gradient(145deg,
+    #FFF8E7 0%,
+    #FFEFC2 50%,
+    #FFE0DB 100%
+  );
+
+  --gradient-meadow: linear-gradient(145deg,
+    #E8F5E9 0%,
+    #D0F0E8 50%,
+    #E8F4F8 100%
+  );
+
+  --gradient-lavender: linear-gradient(145deg,
+    #F5F0FF 0%,
+    #E8DEFF 50%,
+    #FFE0DB 100%
+  );
+
+  --gradient-celebration: linear-gradient(145deg,
+    #FFF8E7 0%,
+    #FFE0DB 50%,
+    #E8DEFF 100%
+  );
+
+  --gradient-button: linear-gradient(180deg,
+    var(--color-accent-400) 0%,
+    var(--color-accent-500) 100%
+  );
+
+  --gradient-success: linear-gradient(180deg,
+    var(--color-success-400) 0%,
+    var(--color-success-500) 100%
+  );
+
+  /* ----------------------------------------
+     TYPOGRAPHY
+     Friendly, rounded fonts
+     ---------------------------------------- */
+
+  --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+
+  /* Type Scale - Generous for readability */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 1.875rem;  /* 30px */
+  --text-4xl: 2.25rem;   /* 36px */
+  --text-5xl: 3rem;      /* 48px */
+  --text-6xl: 3.75rem;   /* 60px */
+
+  /* Font Weights */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* Line Heights */
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  /* ----------------------------------------
+     SPACING
+     8px base grid
+     ---------------------------------------- */
+
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+
+  /* ----------------------------------------
+     TOUCH TARGETS
+     Large for ADHD accessibility
+     ---------------------------------------- */
+
+  --tap-min: 44px;
+  --tap-comfortable: 60px;
+  --tap-large: 80px;
+  --tap-xl: 100px;
+
+  /* ----------------------------------------
+     BORDERS & RADIUS
+     Soft, rounded shapes
+     ---------------------------------------- */
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+
+  --border-thin: 1px;
+  --border-medium: 2px;
+  --border-thick: 3px;
+
+  /* ----------------------------------------
+     SHADOWS
+     Soft, friendly shadows
+     ---------------------------------------- */
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.06),
+               0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08),
+               0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.1),
+               0 4px 8px rgba(0, 0, 0, 0.06);
+  --shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.12),
+               0 8px 16px rgba(0, 0, 0, 0.08);
+
+  /* Colored Shadows for Buttons */
+  --shadow-accent: 0 4px 14px rgba(255, 179, 0, 0.4);
+  --shadow-success: 0 4px 14px rgba(76, 175, 80, 0.4);
+  --shadow-primary: 0 4px 14px rgba(91, 143, 185, 0.4);
+
+  /* ----------------------------------------
+     TRANSITIONS
+     Smooth, satisfying motion
+     ---------------------------------------- */
+
+  --duration-instant: 0ms;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --duration-slower: 600ms;
+
+  --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  --transition-fast: var(--duration-fast) var(--ease-out);
+  --transition-normal: var(--duration-normal) var(--ease-out);
+  --transition-bounce: var(--duration-normal) var(--ease-bounce);
+
+  /* ----------------------------------------
+     Z-INDEX LAYERS
+     ---------------------------------------- */
+
+  --z-base: 1;
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-overlay: 30;
+  --z-modal: 40;
+  --z-toast: 50;
+  --z-celebration: 60;
+
+  /* ----------------------------------------
+     LAYOUT
+     ---------------------------------------- */
+
+  --container-max: 600px;
+  --header-height: 64px;
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ============================================
+   PROFILE-SPECIFIC BACKGROUND COLORS
+   Applied via data attribute on body
+   ============================================ */
+
+body[data-bg-color="#7BB3F0"] {
+  --gradient-sky: linear-gradient(145deg, #E8F4F8 0%, #D4E8ED 50%, #C7DFE8 100%);
+}
+
+body[data-bg-color="#9FD5D1"] {
+  --gradient-sky: linear-gradient(145deg, #E8F8F5 0%, #D0F0E8 50%, #C7E8E5 100%);
+}
+
+body[data-bg-color="#F5B7B1"] {
+  --gradient-sky: linear-gradient(145deg, #FFF0ED 0%, #FFE0DB 50%, #FFD5CF 100%);
+}
+
+body[data-bg-color="#F9E79F"] {
+  --gradient-sky: linear-gradient(145deg, #FFFDF0 0%, #FFF8E1 50%, #FFF3CD 100%);
+}
+
+body[data-bg-color="#D7BDE2"] {
+  --gradient-sky: linear-gradient(145deg, #F5F0FF 0%, #E8DEFF 50%, #E0D4F7 100%);
+}
+
+body[data-bg-color="#A9DFBF"] {
+  --gradient-sky: linear-gradient(145deg, #E8F5E9 0%, #D0F0E8 50%, #C8E6C9 100%);
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    --duration-slower: 0ms;
+  }
+}

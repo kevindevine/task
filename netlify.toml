@@ -1,0 +1,7 @@
+# Netlify configuration for Adventure Helper
+# https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  # Publish the src folder so index.html is at the site root
+  publish = "src"
+  # No build command – static HTML/CSS/JS only

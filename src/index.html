@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#5B8FB9">
+  <title>Adventure Helper</title>
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+
+  <!-- Critical CSS -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; }
+    body {
+      font-family: 'Nunito', system-ui, sans-serif;
+      background: linear-gradient(145deg, #E8F4F8 0%, #D4E8ED 50%, #C7DFE8 100%);
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .screen { display: none; width: 100%; height: 100%; }
+    .screen.is-active { display: flex; }
+    .loading { display: flex; align-items: center; justify-content: center; height: 100%; }
+  </style>
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+  <!-- App Container -->
+  <div id="app">
+
+    <!-- ===== PROFILE INDICATOR (shown when multiple profiles) ===== -->
+    <div id="profile-indicator" class="profile-indicator is-hidden">
+      <span class="profile-indicator__name">Kid 1</span>
+      <div class="profile-indicator__dots">
+        <span class="profile-indicator__dot is-active"></span>
+      </div>
+    </div>
+
+    <!-- ===== START SCREEN ===== -->
+    <section id="start-screen" class="screen start-screen">
+      <div class="start-screen__content">
+        <!-- Decorative Elements -->
+        <div class="start-screen__decor">
+          <div class="floating-shape shape-1"></div>
+          <div class="floating-shape shape-2"></div>
+          <div class="floating-shape shape-3"></div>
+        </div>
+
+        <!-- Character Companion -->
+        <div class="character-container character-container--large">
+          <div id="start-character" class="character character--bounce">
+            <!-- SVG character injected by JS -->
+          </div>
+        </div>
+
+        <!-- Greeting -->
+        <div class="start-screen__greeting">
+          <h1 class="start-screen__title">
+            <span class="text-gradient" id="start-greeting">Are you ready?</span>
+          </h1>
+          <p class="start-screen__subtitle" id="start-subtitle">
+            Something exciting is waiting...
+          </p>
+        </div>
+
+        <!-- Activity Info -->
+        <div class="start-screen__activity" id="activity-info">
+          <div class="activity-badge">
+            <span class="activity-badge__icon">🤸</span>
+            <span class="activity-badge__name">Saturday Gymnastics</span>
+          </div>
+        </div>
+
+        <!-- CTA Button -->
+        <button class="btn btn--primary btn--large btn--bounce" id="start-btn">
+          <span class="btn__text">Let's Go!</span>
+          <span class="btn__icon">→</span>
+        </button>
+      </div>
+
+      <!-- Bottom Wave -->
+      <div class="wave-decoration wave-decoration--bottom">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,64 C288,120 576,0 864,64 C1152,128 1344,32 1440,64 L1440,120 L0,120 Z" fill="currentColor"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===== ACTIVITY SELECTOR (shown when multiple activities) ===== -->
+    <section id="activity-selector-screen" class="screen activity-selector-screen">
+      <div class="activity-selector__content">
+        <div class="character-container character-container--medium">
+          <div id="selector-character" class="character"></div>
+        </div>
+
+        <h1 class="activity-selector__title">Choose Your Quest!</h1>
+
+        <div class="activity-list" id="activity-list">
+          <!-- Activities populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TASK LIST SCREEN ===== -->
+    <section id="task-screen" class="screen task-screen">
+      <!-- Header -->
+      <header class="task-header">
+        <div class="task-header__info">
+          <span class="task-header__kid" id="task-kid-name">Kid 1</span>
+          <span class="task-header__separator">·</span>
+          <span class="task-header__activity" id="task-activity-name">Saturday Gymnastics</span>
+        </div>
+        <button class="btn btn--icon btn--ghost" id="reset-btn" aria-label="Reset tasks">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Progress Section -->
+      <div class="progress-section">
+        <div class="progress-bar-container">
+          <div class="progress-bar">
+            <div class="progress-bar__fill" id="progress-fill" style="width: 0%"></div>
+            <div class="progress-bar__glow"></div>
+          </div>
+        </div>
+        <p class="progress-text" id="progress-text">
+          <span class="progress-text__count">0</span> of <span class="progress-text__total">6</span> done!
+        </p>
+        <p class="progress-encouragement" id="progress-encouragement">You've got this!</p>
+      </div>
+
+      <!-- Character Companion (floating) -->
+      <div class="task-companion">
+        <div id="task-character" class="character character--small"></div>
+        <div class="task-companion__speech" id="companion-speech">
+          Let's do this together!
+        </div>
+      </div>
+
+      <!-- Task Grid -->
+      <div class="task-grid" id="task-grid">
+        <!-- Tasks populated by JS -->
+      </div>
+
+      <!-- Reward Preview -->
+      <div class="reward-preview" id="reward-preview">
+        <div class="reward-preview__container">
+          <div class="reward-preview__mystery">
+            <span class="reward-preview__icon">🎁</span>
+            <div class="reward-preview__sparkles">
+              <span class="sparkle sparkle-1">✨</span>
+              <span class="sparkle sparkle-2">✨</span>
+              <span class="sparkle sparkle-3">✨</span>
+            </div>
+          </div>
+          <p class="reward-preview__text">A surprise awaits...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CELEBRATION OVERLAY ===== -->
+    <div id="celebration-overlay" class="celebration-overlay is-hidden">
+      <div class="celebration__confetti" id="confetti-container"></div>
+      <div class="celebration__content">
+        <div class="celebration__checkmark">
+          <svg viewBox="0 0 52 52" class="checkmark-svg">
+            <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+            <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+          </svg>
+        </div>
+        <p class="celebration__message" id="celebration-message">Amazing!</p>
+      </div>
+    </div>
+
+    <!-- ===== REWARD REVEAL SCREEN ===== -->
+    <section id="reward-screen" class="screen reward-screen">
+      <div class="reward-screen__content">
+        <!-- Big Celebration -->
+        <div class="reward-celebration" id="reward-celebration">
+          <div class="reward-confetti" id="reward-confetti"></div>
+        </div>
+
+        <!-- Character Celebrating -->
+        <div class="character-container character-container--large">
+          <div id="reward-character" class="character character--celebrate"></div>
+        </div>
+
+        <!-- Victory Message -->
+        <div class="reward-victory">
+          <h1 class="reward-title">
+            <span class="trophy-icon">🏆</span>
+            <span class="text-gradient">You Did It!</span>
+          </h1>
+          <p class="reward-subtitle" id="reward-subtitle">You're a Gymnastics Prep Champion!</p>
+        </div>
+
+        <!-- Reward Display -->
+        <div class="reward-display" id="reward-display">
+          <div class="reward-card">
+            <div class="reward-card__content" id="reward-content">
+              <!-- Reward content injected by JS -->
+            </div>
+            <div class="reward-card__glow"></div>
+          </div>
+        </div>
+
+        <!-- Completion Info -->
+        <div class="reward-info">
+          <span class="reward-date" id="reward-date">
+            <span class="check-icon">✓</span>
+            Completed today!
+          </span>
+        </div>
+
+        <!-- Exit Button -->
+        <button class="btn btn--primary btn--large" id="finish-btn">
+          <span class="btn__text">All Done!</span>
+          <span class="btn__icon">🌟</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== PARENT CONFIG MODE ===== -->
+    <section id="parent-screen" class="screen parent-screen">
+      <header class="parent-header">
+        <h1 class="parent-header__title">Manage Kids</h1>
+        <button class="btn btn--secondary" id="exit-parent-btn">Exit</button>
+      </header>
+
+      <div class="parent-content">
+        <!-- Profile List -->
+        <div class="parent-section">
+          <h2 class="parent-section__title">Kids</h2>
+          <div class="profile-list" id="profile-list">
+            <!-- Profiles populated by JS -->
+          </div>
+          <button class="btn btn--outline btn--add" id="add-kid-btn">
+            <span>+ Add Kid</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Edit Profile Modal -->
+      <div id="edit-profile-modal" class="modal is-hidden">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+          <header class="modal__header">
+            <h2 class="modal__title" id="modal-title">Edit Kid</h2>
+            <button class="btn btn--icon btn--ghost modal__close" id="close-modal-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 6L6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </header>
+
+          <div class="modal__body">
+            <form id="profile-form">
+              <!-- Kid Name -->
+              <div class="form-group">
+                <label class="form-label" for="kid-name">Name</label>
+                <input type="text" id="kid-name" class="form-input" placeholder="Enter name" maxlength="20">
+              </div>
+
+              <!-- Background Color -->
+              <div class="form-group">
+                <label class="form-label">Background Color</label>
+                <div class="color-picker" id="color-picker">
+                  <button type="button" class="color-swatch" data-color="#7BB3F0" style="background: #7BB3F0"></button>
+                  <button type="button" class="color-swatch" data-color="#9FD5D1" style="background: #9FD5D1"></button>
+                  <button type="button" class="color-swatch" data-color="#F5B7B1" style="background: #F5B7B1"></button>
+                  <button type="button" class="color-swatch" data-color="#F9E79F" style="background: #F9E79F"></button>
+                  <button type="button" class="color-swatch" data-color="#D7BDE2" style="background: #D7BDE2"></button>
+                  <button type="button" class="color-swatch" data-color="#A9DFBF" style="background: #A9DFBF"></button>
+                </div>
+              </div>
+
+              <!-- Activities -->
+              <div class="form-group">
+                <label class="form-label">Activities</label>
+                <div class="activity-editor" id="activity-editor">
+                  <!-- Activities populated by JS -->
+                </div>
+                <button type="button" class="btn btn--outline btn--small" id="add-activity-btn">
+                  + Add Activity
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <footer class="modal__footer">
+            <button type="button" class="btn btn--ghost" id="delete-profile-btn">Delete</button>
+            <button type="button" class="btn btn--primary" id="save-profile-btn">Save</button>
+          </footer>
+        </div>
+      </div>
+
+      <!-- Edit Activity Modal -->
+      <div id="edit-activity-modal" class="modal is-hidden">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content modal__content--large">
+          <header class="modal__header">
+            <h2 class="modal__title" id="activity-modal-title">Edit Activity</h2>
+            <button class="btn btn--icon btn--ghost modal__close" id="close-activity-modal-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 6L6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </header>
+
+          <div class="modal__body">
+            <form id="activity-form">
+              <!-- Activity Name -->
+              <div class="form-group">
+                <label class="form-label" for="activity-name">Activity Name</label>
+                <input type="text" id="activity-name" class="form-input" placeholder="e.g., Saturday Gymnastics">
+              </div>
+
+              <!-- Tasks -->
+              <div class="form-group">
+                <label class="form-label">Tasks</label>
+                <div class="task-editor" id="task-editor">
+                  <!-- Tasks populated by JS -->
+                </div>
+                <button type="button" class="btn btn--outline btn--small" id="add-task-btn">
+                  + Add Task
+                </button>
+              </div>
+
+              <!-- Reward Message -->
+              <div class="form-group">
+                <label class="form-label" for="reward-message">Reward Message</label>
+                <textarea id="reward-message" class="form-textarea" placeholder="e.g., Ice cream after gymnastics! 🍦" rows="2"></textarea>
+              </div>
+            </form>
+          </div>
+
+          <footer class="modal__footer">
+            <button type="button" class="btn btn--ghost" id="delete-activity-btn">Delete</button>
+            <button type="button" class="btn btn--primary" id="save-activity-btn">Save</button>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RE-ENTRY TOAST ===== -->
+    <div id="reentry-toast" class="reentry-toast is-hidden">
+      <div class="reentry-toast__content">
+        <span class="reentry-toast__emoji">👋</span>
+        <span class="reentry-toast__text">Welcome back!</span>
+      </div>
+    </div>
+
+    <!-- ===== RESET CONFIRMATION ===== -->
+    <div id="reset-confirm" class="confirm-dialog is-hidden">
+      <div class="confirm-dialog__backdrop"></div>
+      <div class="confirm-dialog__content">
+        <p class="confirm-dialog__message">Start over?</p>
+        <p class="confirm-dialog__sub">This will reset all tasks for this activity.</p>
+        <div class="confirm-dialog__actions">
+          <button class="btn btn--ghost" id="reset-cancel">Cancel</button>
+          <button class="btn btn--primary" id="reset-confirm-btn">Reset</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script type="module" src="js/app.js"></script>
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js')
+          .then(registration => {
+            console.log('ServiceWorker registered:', registration.scope);
+          })
+          .catch(error => {
+            console.log('ServiceWorker registration failed:', error);
+          });
+      });
+    }
+  </script>
+</body>
+</html>
